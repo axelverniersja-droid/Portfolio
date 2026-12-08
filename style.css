@@ -1,0 +1,450 @@
+/* ---------- Base ---------- */
+:root {
+  --accent: dodgerblue;
+  --accent-dark: #1a6fd1;
+  --accent-light: aliceblue;
+  --text: #1f2d3d;
+  --muted: #5b6b7c;
+  --bg: #eef3f9;
+  --card: #ffffff;
+  --shadow: 0 4px 18px rgba(30, 80, 140, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: verdana, sans-serif;
+  color: var(--text);
+  background-color: var(--bg);
+  line-height: 1.6;
+}
+
+/* ---------- Barre de navigation ---------- */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 16px;
+  background-color: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 2px 12px rgba(30, 80, 140, 0.15);
+}
+
+.topbar button {
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: bold;
+  color: var(--accent);
+  background: transparent;
+  border: 2px solid transparent;
+  padding: 7px 16px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.2s, color 0.2s, transform 0.15s;
+}
+
+.topbar button:hover {
+  background-color: var(--accent-light);
+  transform: translateY(-1px);
+}
+
+.topbar button.active {
+  background-color: var(--accent);
+  color: white;
+  box-shadow: 0 3px 8px rgba(30, 144, 255, 0.4);
+}
+
+.topbar button:focus-visible {
+  outline: none;
+  border-color: var(--accent-dark);
+}
+
+/* ---------- En-tête ---------- */
+.p1 {
+  margin: 0;
+  padding: 36px 16px 28px;
+  text-align: center;
+  font-size: clamp(28px, 6vw, 50px);
+  letter-spacing: 2px;
+  color: white;
+  background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+}
+
+.p2 {
+  margin: 0;
+  padding: 18px 16px 8px;
+  text-align: center;
+  font-size: clamp(18px, 4vw, 30px);
+  letter-spacing: 3px;
+  color: var(--muted);
+}
+
+/* ---------- Panneaux (une partie à la fois) ---------- */
+.panel {
+  display: none;
+  width: min(820px, calc(100% - 32px));
+  margin: 20px auto 40px;
+  padding: 24px 28px 28px;
+  background-color: var(--card);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+}
+
+.panel.active {
+  display: block;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- Titres et textes ---------- */
+.p3 {
+  margin: 0 0 18px;
+  padding: 10px 16px;
+  font-size: 22px;
+  letter-spacing: 1px;
+  color: var(--accent);
+  background-color: var(--accent-light);
+  border-left: 5px solid var(--accent);
+  border-radius: 4px 12px 12px 4px;
+}
+
+.p4 {
+  margin: 0 0 14px;
+  font-size: 15px;
+}
+
+.p5 {
+  margin: 22px 0 6px;
+  font-size: 17px;
+  color: var(--accent-dark);
+}
+
+/* ---------- Listes ---------- */
+ul.p4 {
+  list-style: none;
+  padding-left: 0;
+}
+
+ul.p4 li {
+  position: relative;
+  padding-left: 22px;
+  margin-bottom: 6px;
+}
+
+ul.p4 li::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 0.65em;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--accent);
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 600px) {
+  .topbar button {
+    font-size: 13px;
+    padding: 6px 12px;
+  }
+
+  .panel {
+    padding: 18px 16px 22px;
+    margin-top: 14px;
+  }
+
+  .p3 {
+    font-size: 18px;
+  }
+}
+
+/* ---------- Respect des préférences d'animation ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .panel.active {
+    animation: none;
+  }
+
+  .topbar button {
+    transition: none;
+  }
+}
+
+/* ---------- Impression : tout le CV d'un coup, sans la barre ---------- */
+@media print {
+  .topbar {
+    display: none;
+  }
+
+  .panel {
+    display: block;
+    box-shadow: none;
+    margin: 0 auto 16px;
+    break-inside: avoid;
+  }
+
+  body {
+    background: white;
+  }
+}
+
+/* ---------- Sous-navigation du CV ---------- */
+.subnav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 22px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #dbe6f3;
+}
+
+.subnav button {
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: bold;
+  color: var(--accent);
+  background-color: var(--accent-light);
+  border: 2px solid transparent;
+  padding: 6px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.subnav button:hover {
+  background-color: #dcebfb;
+}
+
+.subnav button.active {
+  background-color: var(--accent);
+  color: white;
+}
+
+.subnav button:focus-visible {
+  outline: none;
+  border-color: var(--accent-dark);
+}
+
+.subpanel {
+  display: none;
+}
+
+.subpanel.active {
+  display: block;
+  animation: fadeIn 0.3s ease;
+}
+
+/* ---------- Boutons de la page d'accueil ---------- */
+.cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.cta {
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: bold;
+  color: white;
+  background-color: var(--accent);
+  border: 2px solid var(--accent);
+  padding: 10px 22px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.cta:hover {
+  background-color: var(--accent-dark);
+  border-color: var(--accent-dark);
+}
+
+.cta-outline {
+  color: var(--accent);
+  background-color: transparent;
+}
+
+.cta-outline:hover {
+  color: white;
+}
+
+/* ---------- Impression : toutes les sous-parties du CV ---------- */
+@media print {
+  .subnav {
+    display: none;
+  }
+
+  .subpanel {
+    display: block;
+    margin-bottom: 14px;
+    break-inside: avoid;
+  }
+}
+
+/* ---------- CV classique ---------- */
+.cv-panel {
+  width: min(900px, calc(100% - 32px));
+  padding: 0;
+  overflow: hidden;
+}
+
+.cv {
+  display: grid;
+  grid-template-columns: 270px 1fr;
+}
+
+/* colonne de gauche */
+.cv-side {
+  padding: 28px 22px;
+  color: white;
+  background: linear-gradient(180deg, var(--accent-dark), #134a8f);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.cv-photo {
+  display: block;
+  width: 150px;
+  height: 150px;
+  margin: 0 auto 24px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid rgba(255, 255, 255, 0.85);
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.cv-side h2 {
+  margin: 22px 0 8px;
+  padding-bottom: 4px;
+  font-size: 15px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #cfe6ff;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.cv-side p {
+  margin: 0 0 10px;
+}
+
+.cv-side ul {
+  margin: 0 0 10px;
+  padding-left: 18px;
+}
+
+.cv-side li {
+  margin-bottom: 4px;
+}
+
+/* colonne de droite */
+.cv-main {
+  padding: 28px 32px 32px;
+  font-size: 14px;
+}
+
+.cv-head {
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.cv-head h1 {
+  margin: 0;
+  font-size: clamp(26px, 5vw, 38px);
+  letter-spacing: 2px;
+  color: var(--accent-dark);
+}
+
+.cv-job {
+  margin: 4px 0 10px;
+  font-size: 18px;
+  letter-spacing: 5px;
+  color: var(--muted);
+}
+
+.cv-tag {
+  margin: 0;
+  padding: 6px 10px;
+  font-size: 13px;
+  letter-spacing: 4px;
+  color: white;
+  background-color: var(--accent);
+}
+
+.cv-main h2 {
+  margin: 24px 0 8px;
+  font-size: 18px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.cv-main h3 {
+  margin: 14px 0 6px;
+  font-size: 14px;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.cv-main h4 {
+  margin: 12px 0 4px;
+  font-size: 13px;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.cv-main p {
+  margin: 0 0 10px;
+}
+
+.cv-main ul {
+  margin: 0 0 8px;
+  padding-left: 20px;
+}
+
+.cv-main li {
+  margin-bottom: 3px;
+}
+
+/* le nom est déjà dans le CV : on masque l'en-tête global sur cette page */
+body.on-cv .p1,
+body.on-cv .p2 {
+  display: none;
+}
+
+/* mobile : une seule colonne */
+@media (max-width: 700px) {
+  .cv {
+    grid-template-columns: 1fr;
+  }
+
+  .cv-main {
+    padding: 22px 18px 26px;
+  }
+}
+
+@media print {
+  .cv-side {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
